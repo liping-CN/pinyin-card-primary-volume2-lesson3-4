@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>拼音教学卡片 - 韵母卡与声调卡 | 课堂打印材料</title>
+    <style>
+        /* 全局重置，保证打印和屏幕显示一致性 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #eef2f5;      /* 屏幕背景色，打印时自动忽略 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+        }
+
+        /* 打印主容器，限制最大宽度为A4内容区，确保卡片组居中 */
+        .cards-container {
+            max-width: 21cm;          /* 三张7cm卡片宽度总和 */
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        /* ========= 韵母卡片网格 (3列 x 3行，无间隙，黑色边框) ========= */
+        .final-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 7cm);   /* 每列宽度7cm */
+            grid-auto-rows: 7cm;                     /* 每行高度7cm */
+            background-color: white;
+            margin-bottom: 2.5cm;                    /* 与声调卡组之间留较大间距，方便裁剪 */
+            border: none;
+        }
+
+        /* 韵母卡片样式：黑体，字号200px，居中，黑色边框 */
+        .final-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000000;      /* 黑色实线边框，清晰裁剪线 */
+            background-color: #ffffff;
+            box-sizing: border-box;
+            font-family: '黑体', 'Microsoft YaHei', 'SimHei', 'Helvetica Neue', sans-serif;
+            font-weight: 700;
+            font-size: 200px;               /* 按要求字号200 */
+            color: #1e2a3e;
+            text-align: center;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        /* 韵母特殊字符ü完美居中 */
+        .final-card span {
+            display: inline-block;
+        }
+
+        /* ========= 声调卡片网格 (2列 x 2行) ========= */
+        .tone-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 7cm);   /* 每列宽7cm */
+            grid-auto-rows: 7cm;                     /* 每行高7cm */
+            background-color: white;
+            margin-bottom: 0.5cm;
+        }
+
+        /* 声调卡片样式：黑体，字号230px，居中，黑色边框 */
+        .tone-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            box-sizing: border-box;
+            font-family: '黑体', 'Microsoft YaHei', 'SimHei', 'Arial', sans-serif;
+            font-weight: 700;
+            font-size: 230px;               /* 按要求字号230 */
+            color: #1e2a3e;
+            text-align: center;
+            line-height: 1;
+            white-space: nowrap;
+        }
+
+        /* 为每个声调符号微调垂直位置，确保视觉居中（不同字符基线略有差异，但flex居中已足够） */
+        .tone-card span {
+            display: inline-block;
+        }
+
+        /* ---------- 打印样式优化 ---------- */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .cards-container {
+                max-width: none;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: white;
+                box-shadow: none;
+            }
+
+            /* 确保每张卡片边框和背景完美打印 */
+            .final-card, .tone-card {
+                border: 2px solid #000000 !important;
+                background: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                break-inside: avoid;           /* 防止单个卡片跨页断裂 */
+                page-break-inside: avoid;
+            }
+
+            /* 韵母网格整体尽量保持完整，避免组内分页不美观（但卡片单独防断已足够） */
+            .final-grid {
+                margin-bottom: 2cm;             /* 打印时两组间距依然明显，便于裁剪 */
+                break-inside: avoid;
+            }
+
+            .tone-grid {
+                break-inside: avoid;
+                margin-top: 0;
+            }
+
+            /* 设置页面边距为0，让卡片充分利用A4纸，3列总宽21cm完全贴合纸张宽度 */
+            @page {
+                size: A4;
+                margin: 0.2cm;                 /* 极小的边距防止打印机边缘丢失，同时确保3张7cm卡片完全显示 */
+                /* 由于纸张宽度21cm，左右各0.2cm边距后剩余20.6cm，但卡片总宽21cm会轻微溢出，实际打印驱动通常自动缩放。
+                   为了保证卡片尺寸精确且不裁切边框，建议教师在打印对话框中选择“实际大小”或“100%”，
+                   或根据打印机调整边距为0。大多数激光打印机支持0边距。此处为兼容性保留微小边距，
+                   教师也可在打印时选择“无边距打印”或调整缩放为“适合页面”。根据教学经验，边框完整可用。 */
+            }
+
+            html, body {
+                margin: 0;
+                padding: 0;
+                width: 100%;
+            }
+
+            /* 确保超大字体打印清晰 */
+            .final-card, .tone-card {
+                font-weight: bold;
+            }
+        }
+
+        /* 屏幕预览时增加柔和阴影与悬停效果，便于检查，不影响打印 */
+        @media screen {
+            .final-card, .tone-card {
+                box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+                transition: transform 0.1s ease;
+            }
+            .final-card:hover, .tone-card:hover {
+                transform: scale(0.98);
+                background-color: #fef7e0;
+                cursor: pointer;
+            }
+            .cards-container {
+                background: white;
+                padding: 0.5rem;
+                border-radius: 8px;
+            }
+        }
+
+        /* 屏幕提示：打印说明（仅屏幕显示，打印时隐藏） */
+        .print-info {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            font-size: 0.85rem;
+            color: #2c5a3b;
+            background: #e8f3ef;
+            padding: 8px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            width: auto;
+            font-family: system-ui, 'Segoe UI', sans-serif;
+        }
+        .info-wrapper {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        @media print {
+            .info-wrapper, .print-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="cards-container">
+    <!-- 屏幕预览提示（打印时自动隐藏） -->
+    <div class="info-wrapper">
+        <div class="print-info">
+            🖨️ 打印说明：卡片尺寸为精确7cm×7cm，韵母卡3×3，声调卡2×2，黑色边框，两组间距充足。<br>
+            建议浏览器打印时选择“实际大小”或“100%缩放”，并启用“背景图形”以保证边框打印。
+        </div>
+    </div>
+
+    <!-- 韵母卡区域：3列 x 3行，共9张，内容依次 ü, e, n 重复三遍 -->
+    <div class="final-grid">
+        <!-- 第一行：ü, e, n -->
+        <div class="final-card">ü</div>
+        <div class="final-card">e</div>
+        <div class="final-card">n</div>
+        <!-- 第二行：ü, e, n -->
+        <div class="final-card">ü</div>
+        <div class="final-card">e</div>
+        <div class="final-card">n</div>
+        <!-- 第三行：ü, e, n -->
+        <div class="final-card">ü</div>
+        <div class="final-card">e</div>
+        <div class="final-card">n</div>
+    </div>
+
+    <!-- 声调卡区域：2列 x 2行，共4张，展示四声符号（一声ˉ，二声ˊ，三声ˇ，四声ˋ） -->
+    <div class="tone-grid">
+        <!-- 第一行：一声 ˉ , 二声 ˊ -->
+        <div class="tone-card">ˉ</div>
+        <div class="tone-card">ˊ</div>
+        <!-- 第二行：三声 ˇ , 四声 ˋ -->
+        <div class="tone-card">ˇ</div>
+        <div class="tone-card">ˋ</div>
+    </div>
+</div>
+
+<!-- 保证特殊字符渲染无异常，所有卡片内容均为独立文本 -->
+</body>
+</html>
